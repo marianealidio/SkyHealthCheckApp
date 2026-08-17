@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sky Healthchecker - Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+  <div class="header">
+    <img src="{% static 'images/logo.svg.png' %}" class="logo" alt="Sky Logo">
+    <a href="{% url 'account_page' %}" class="account-link">View Account Page</a>
+  </div>
+
+  {% if user.is_superuser %}
+  <h2>Welcome, Admin!</h2>
+  <div class="button-container">
+    <form action="{% url 'view_as_table' %}">
+      <button type="submit" class="btn">View All Results</button>
+    </form>
+    <form action="{% url 'individual_results' %}">
+      <button type="submit" class="btn">View Individual Results</button>
+    </form>
+    <form action="{% url 'team_results' %}">
+      <button type="submit" class="btn">View Results by Team</button>
+    </form>
+  </div>
+{% else %}
+  <h2>Welcome, {{ user.username }}</h2>
+  <div class="button-container">
+    <form action="{% url 'voting_page' %}">
+      <button type="submit" class="btn">Voting Page</button>
+    </form>
+    <form action="{% url 'individual_results' %}">
+      <button type="submit" class="btn">View Previous Votes</button>
+    </form>
+  </div>
+{% endif %}
+
+
+  <div class="footer">💖 🌸 🌿</div>
+
+</body>
+</html>

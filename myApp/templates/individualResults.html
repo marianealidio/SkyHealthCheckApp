@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Team Results (Table)</title>
+  <link rel="stylesheet" href="{% static 'css/results.css' %}">
+<script src="{% static 'js/chart.js' %}" defer></script>
+</head>
+
+<body>
+
+  <div class="logo-and-profile-container">
+    <img src="{% static 'images/logo2.svg.png' %}" alt="Logo" class="logo">
+    <img src="{% static 'images/profile.png' %}" class="profile-btn">
+  </div>
+
+  <div class="chart-container">
+
+    <h1 class="chart-title">INDIVIDUAL RESULTS</h1>
+
+        <select id="teams" class="select-option">
+          <option selected disabled>Select Team</option>
+          <option value="1">Team 1</option>
+          <option value="2">Team 2</option>
+          <option value="3">Team 3</option>
+          <option value="4">Team 4</option>
+          <option value="5">Team 5</option>
+        </select>
+
+        <select id="session" class="select-option">
+          <option selected disabled>Select Session</option>
+          <option value="1">January Review</option>
+          <option value="3">February Review</option>
+          <option value="4">March Review</option>
+          <option value="5">April Review</option>
+          <option value="6">May Review</option>
+          <option value="7">June Review</option>
+          <option value="1">JulyReview</option>
+          <option value="3">August Review</option>
+          <option value="4">September Review</option>
+          <option value="5">ouctober Review</option>
+          <option value="6">November Review</option>
+          <option value="7">December Review</option>
+        </select>
+
+      <div class="chart-options">
+        <div class="tableButton"><a href="{% url 'team_results_graph' %}">View as Graph</a></div>
+
+        <div class="printButton"><a href="#" onclick="window.print()">Print Results</a></div>
+      </div>
+
+    <table class="results-table">
+
+        <thead>
+
+          <tr>
+            <th>Questions</th>
+            <th>user 1</th>
+            <th>user 2</th>
+            <th>user 3</th>
+            <th>User 4</th>
+            <th>user 5</th>
+            <th>user 6</th>
+            <th>user 7</th>
+            <th>user 8</th>
+            <th>user 9</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="voteTableBody"> </tbody>
+
+      </table>
+
+
+      
+  </div>
+
+  <div class="exit-button-container">
+    <a href="{% url 'account_page' %}" class="exit-button">Exit </a>
+  </div>
+</body>
+</html>

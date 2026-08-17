@@ -1,0 +1,76 @@
+<!-- Author:
+ Name: Mariane Aldiio 
+ ID: w19740405 -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>All Results </title>
+  <link rel="stylesheet" href="{% static 'css/results.css' %}">
+<script src="{% static 'js/chart.js' %}" defer></script>
+
+</head>
+
+<body>
+
+ <div class="logo-and-profile-container">
+    <img src="{% static 'images/logo2.svg.png' %}" alt="Logo" class="logo">
+    <img src="{% static 'images/profile.png' %}" class="profile-btn">
+  </div>
+  <div class="chart-container">
+
+    <h1 class="chart-title">ALL RESULTS</h1>
+
+        <select id="session" class="select-option">
+          <option selected disabled>Select Session</option>
+          <option value="1">January Review</option>
+          <option value="3">February Review</option>
+          <option value="4">March Review</option>
+          <option value="5">April Review</option>
+          <option value="6">May Review</option>
+          <option value="7">June Review</option>
+        </select>
+
+      <di class="chart-options">
+        
+        <div class="tableButton"><a href="{% url 'view_as_graph' %}">View as Graph</a></div>
+        <div class="printButton"><a href="#" onclick="window.print()">Print Results</a></div>
+      </di>
+
+    <table class="results-table">
+
+      <thead>
+        <tr>
+          <th>Questions</th>
+          <th>TEAM 1</th>
+          <th>TEAM 2</th>
+          <th>TEAM 3</th>
+          <th>TEAM 4</th>
+          <th>TEAM 5</th>
+          <th>TEAM 6</th>
+          <th>TEAM 7</th>
+          <th>TEAM 8</th>
+          <th>TEAM 9</th>
+        </tr>
+      </thead>
+      
+      <tbody id="voteTableBody"> </tbody>
+
+    </table>
+
+
+    <div class="exit-button-container">
+      <a href="{% url 'view_as_graph' %}" class="exit-button">View As Graph</a>
+    </div>
+
+  </div>
+
+  <div class="exit-button-container">
+    <a href="{% url 'account_page' %}" class="exit-button">Exit </a>
+  </div>
+
+
+</body>
+</html>
